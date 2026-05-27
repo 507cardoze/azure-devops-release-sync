@@ -84,27 +84,6 @@ def put_definition(org: str, project: str, def_id: int, definition: dict, pat: s
 # Variable groups sync
 # ---------------------------------------------------------------------------
 
-VG_MAP_BY_STAGE_NAME = {
-    "INT-SCAN-IAC":           [818, 812],
-    "INT-DEPLOY":             [818, 812],
-    "INT-DEPLOY-DR":          [812, 772],
-    "QA-SCAN-IAC":            [818, 813],
-    "QA-DEPLOY":              [818, 813],
-    "QA-DEPLOY-DR":           [772, 813],
-    "QA-ACCEPT-TEST":         [813],
-    "QA-FUNC-E2E-TEST":       [813],
-    "QA-PERF-E2E-TEST":       [813],
-    "APPROV-LEAD":            [814],
-    "PROD-SCAN-IAC":          [818, 814],
-    "PROD-DEPLOY":            [818, 814],
-    "POST-DEPLOY-VALIDATION": [814],
-    "VERSIONING":             [814],
-    "APPROV-LEAD-ROLLBACK":   [814],
-    "ROLLBACK":               [818, 814],
-    "PROD-DEPLOY-DR":         [772, 814],
-}
-
-
 def sync_variable_groups(source: dict, target: dict) -> list[str]:
     """Reemplaza variable groups del target usando los del source como referencia."""
     log = []
@@ -254,14 +233,6 @@ def main():
 
     print(f"\nAplicando PUT a [{args.target}]...")
     result = put_definition(org, project, args.target, target, pat)
-    print(f"  OK — Revision: {result['revision']} | Modificado: {result['modifiedOn']}")
-
-    if args.dry_run:
-        print("\n[DRY RUN] No se aplicaron cambios.")
-        return
-
-    print(f"\nAplicando PUT a [{args.target}]...")
-    result = put_definition(args.org, args.project, args.target, target, pat)
     print(f"  OK — Revision: {result['revision']} | Modificado: {result['modifiedOn']}")
 
 
