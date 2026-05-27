@@ -16,6 +16,40 @@ CLI tool + Claude Code skill to sync Azure DevOps Classic Release pipeline defin
 - Azure DevOps Personal Access Token with **Release (Read & Write)** permission
 - Claude Code (optional, for the `/sync-release` skill)
 
+## Installing Python
+
+> Skip this section if you already have Python 3.9+ installed.  
+> Verify with: `python3 --version`
+
+**macOS**
+```bash
+# Option A — Homebrew (recommended)
+brew install python
+
+# Option B — official installer
+# Download from https://www.python.org/downloads/macos/
+```
+
+**Windows**
+```powershell
+# Option A — winget
+winget install Python.Python.3.12
+
+# Option B — official installer
+# Download from https://www.python.org/downloads/windows/
+# Check "Add Python to PATH" during installation
+```
+
+**Linux (Debian / Ubuntu)**
+```bash
+sudo apt update && sudo apt install -y python3 python3-pip
+```
+
+**Linux (RHEL / Fedora)**
+```bash
+sudo dnf install -y python3
+```
+
 ## Installation
 
 ```bash
